@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { FiSearch, FiX } from 'react-icons/fi'
 import Button from '../common/Button'
 import DetailSearchPopover from './DetailSearchPopover'
+import { cn } from '../../lib/cn'
 import { useSearchHistoryStore } from '../../store/useSearchHistoryStore'
 import type { SearchTarget } from '../../types/book'
 
@@ -70,27 +71,36 @@ function SearchBar({ onSearch }: SearchBarProps) {
   const showHistory = focused && history.length > 0
 
   return (
-    <div className="flex items-center gap-3">
-      <div ref={historyRef} className="relative w-full max-w-[480px]">
-        <FiSearch
-          size={18}
-          className="text-ink-subtle pointer-events-none absolute top-[22px] left-4 -translate-y-1/2"
-        />
-        <input
-          type="text"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          onKeyDown={handleKeyDown}
-          onFocus={() => setFocused(true)}
-          placeholder="검색어를 입력하세요"
-          className="text-body2 text-ink placeholder:text-ink-subtle bg-lightgray h-11 w-full rounded-full pr-4 pl-11 outline-none"
-        />
+    <div className="flex items-start gap-3">
+      {/* 검색창 + 검색 기록: 하나의 붙은 컨테이너 */}
+      <div
+        ref={historyRef}
+        className={cn(
+          'bg-lightgray w-full max-w-[480px] overflow-hidden',
+          showHistory ? 'rounded-2xl' : 'rounded-full',
+        )}
+      >
+        <div className="relative">
+          <FiSearch
+            size={18}
+            className="text-ink-subtle pointer-events-none absolute top-1/2 left-4 -translate-y-1/2"
+          />
+          <input
+            type="text"
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            onKeyDown={handleKeyDown}
+            onFocus={() => setFocused(true)}
+            placeholder="검색어를 입력하세요"
+            className="text-body2 text-ink placeholder:text-ink-subtle h-11 w-full bg-transparent pr-4 pl-11 outline-none"
+          />
+        </div>
 
         {showHistory && (
-          <ul className="bg-lightgray absolute top-full right-0 left-0 z-10 mt-2 overflow-hidden rounded-2xl py-2">
+          <ul className="pb-2">
             {history.map((keyword) => (
               <li key={keyword}>
-                <div className="flex items-center justify-between px-5 py-2 hover:bg-black/5">
+                <div className="flex items-center justify-between py-2 pr-5 pl-11 hover:bg-black/5">
                   <button
                     type="button"
                     className="text-body2 text-ink flex-1 text-left"
