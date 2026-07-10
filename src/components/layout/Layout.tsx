@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
 import Header from './Header'
 
@@ -7,7 +8,9 @@ function Layout() {
     <div className="min-h-screen bg-white">
       <Header />
       <main className="mx-auto max-w-[960px] px-6">
-        <Outlet />
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   )

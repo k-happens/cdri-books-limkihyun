@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import { FiChevronDown, FiChevronUp } from 'react-icons/fi'
 import Button from '../common/Button'
 import LikeButton from './LikeButton'
@@ -28,6 +28,8 @@ function BookRow({ book }: BookRowProps) {
           <img
             src={book.thumbnail}
             alt=""
+            loading="lazy"
+            decoding="async"
             className="bg-lightgray h-[210px] w-[150px] rounded object-cover"
           />
           <LikeButton book={book} className="absolute top-2 right-2" />
@@ -93,6 +95,8 @@ function BookRow({ book }: BookRowProps) {
       <img
         src={book.thumbnail}
         alt=""
+        loading="lazy"
+        decoding="async"
         className="bg-lightgray h-16 w-12 shrink-0 rounded-sm object-cover"
       />
       <div className="flex flex-1 items-center gap-3 overflow-hidden">
@@ -117,4 +121,4 @@ function BookRow({ book }: BookRowProps) {
   )
 }
 
-export default BookRow
+export default memo(BookRow)
