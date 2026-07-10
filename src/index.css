@@ -1,10 +1,66 @@
-* {
-  box-sizing: border-box;
+@import 'tailwindcss';
+
+/*
+ * CERTICOS BOOKS 디자인 토큰 (design/style.png 실측)
+ * 색상/타이포/폰트를 Tailwind v4 `@theme`로 정의해 유틸리티로 사용한다.
+ */
+@theme {
+  /* Palette */
+  --color-primary: #4880ee; /* 구매하기 버튼 · 활성 탭 · 강조 숫자 */
+  --color-red: #d64f2d; /* 찜 하트(fill) · 포인트 */
+  --color-gray: #dadada; /* 보더 · 구분선 */
+  --color-lightgray: #f2f4f6; /* 인풋 배경 · 비활성 버튼 */
+  --color-black: #222222;
+
+  /* Text (design: Text/Primary·Secondary·Subtitle) */
+  --color-ink: #353c49; /* 본문 · 제목 */
+  --color-ink-muted: #6d7582; /* 저자 · 라벨 */
+  --color-ink-subtle: #8d94a0; /* placeholder · 보조 */
+
+  /* Typography */
+  --font-sans: 'Noto Sans KR', system-ui, sans-serif;
+
+  --text-title1: 24px;
+  --text-title1--line-height: 24px;
+  --text-title1--font-weight: 700;
+
+  --text-title2: 22px;
+  --text-title2--line-height: 24px;
+  --text-title2--font-weight: 700;
+
+  --text-title3: 18px;
+  --text-title3--line-height: 18px;
+  --text-title3--font-weight: 700;
+
+  --text-body1: 20px;
+  --text-body1--line-height: 20px;
+  --text-body1--font-weight: 500;
+
+  --text-body2: 14px;
+  --text-body2--line-height: 14px;
+  --text-body2--font-weight: 500;
+
+  --text-caption: 16px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 500;
+
+  --text-small: 10px;
+  --text-small--line-height: 10px;
+  --text-small--font-weight: 500;
 }
 
-html,
-body,
-#root {
-  margin: 0;
-  padding: 0;
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
