@@ -60,9 +60,11 @@ function BookRow({ book }: BookRowProps) {
             <div className="flex w-[220px] shrink-0 flex-col justify-end gap-4">
               <div className="text-right">
                 {hasDiscount && (
-                  <p className="text-small text-ink-subtle">
-                    <span className="mr-2">원가</span>
-                    <span className="line-through">
+                  <p className="text-ink-subtle text-right">
+                    <span className="text-[10px]/[22px] font-medium">
+                      원가{' '}
+                    </span>
+                    <span className="text-[18px]/[26px] font-[350] line-through">
                       {formatPrice(book.price)}원
                     </span>
                   </p>

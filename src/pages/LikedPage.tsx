@@ -6,7 +6,7 @@ function LikedPage() {
   const likedBooks = useLikedBooksStore((s) => s.likedBooks)
 
   return (
-    <div className="mx-auto max-w-[680px] pt-14 pb-24">
+    <div className="mx-auto max-w-[960px] pt-14 pb-24">
       <h2 className="text-title3 text-ink">내가 찜한 책</h2>
 
       <p className="text-caption text-ink mt-4">
