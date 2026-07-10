@@ -64,14 +64,14 @@ function BookRow({ book }: BookRowProps) {
                     <span className="text-[10px]/[22px] font-medium">
                       원가{' '}
                     </span>
-                    <span className="text-[18px]/[26px] font-[350] line-through">
+                    <span className="text-ink text-[18px]/[26px] font-[350] line-through">
                       {formatPrice(book.price)}원
                     </span>
                   </p>
                 )}
                 <p className="text-title3 text-ink mt-1">
                   {hasDiscount && (
-                    <span className="text-small text-ink-muted mr-2 font-normal">
+                    <span className="text-ink-muted mr-2 text-[10px]/[22px] font-medium">
                       할인가
                     </span>
                   )}
