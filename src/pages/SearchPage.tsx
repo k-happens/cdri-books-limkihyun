@@ -17,8 +17,14 @@ function SearchPage() {
     setCondition({ query, target })
   }, [])
 
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    useBookSearch(condition)
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading,
+    isError,
+  } = useBookSearch(condition)
 
   const books = data?.pages.flatMap((page) => page.documents) ?? []
   const totalCount = data?.pages[0]?.meta.total_count ?? 0
@@ -48,7 +54,11 @@ function SearchPage() {
       </p>
 
       <div className="mt-4">
-        {books.length > 0 ? (
+        {isError ? (
+          <p className="text-caption text-ink-muted py-24 text-center">
+            검색 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.
+          </p>
+        ) : books.length > 0 ? (
           <>
             <BookList books={books} />
             <div ref={loadMoreRef} aria-hidden />
@@ -58,6 +68,10 @@ function SearchPage() {
               </p>
             )}
           </>
+        ) : isLoading ? (
+          <p className="text-caption text-ink-subtle py-24 text-center">
+            검색 중...
+          </p>
         ) : (
           <EmptyState message="검색된 결과가 없습니다." />
         )}
