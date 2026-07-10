@@ -4,11 +4,21 @@ import BookList from '../components/book/BookList'
 import EmptyState from '../components/common/EmptyState'
 import { useBookSearch } from '../hooks/useBookSearch'
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
+import type { SearchTarget } from '../types/book'
+
+interface SearchCondition {
+  query: string
+  target?: SearchTarget
+}
 
 function SearchPage() {
-  const [query, setQuery] = useState('')
+  const [condition, setCondition] = useState<SearchCondition>({ query: '' })
+  const handleSearch = useCallback((query: string, target?: SearchTarget) => {
+    setCondition({ query, target })
+  }, [])
+
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    useBookSearch({ query })
+    useBookSearch(condition)
 
   const books = data?.pages.flatMap((page) => page.documents) ?? []
   const totalCount = data?.pages[0]?.meta.total_count ?? 0
@@ -29,7 +39,7 @@ function SearchPage() {
       <h2 className="text-title3 text-ink">도서 검색</h2>
 
       <div className="mt-4">
-        <SearchBar onSearch={setQuery} />
+        <SearchBar onSearch={handleSearch} />
       </div>
 
       <p className="text-caption text-ink mt-4">
