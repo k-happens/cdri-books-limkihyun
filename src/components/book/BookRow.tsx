@@ -32,7 +32,7 @@ function BookRow({ book }: BookRowProps) {
       <Button variant="primary" onClick={handleBuy} className="shrink-0 px-6">
         구매하기
       </Button>
-      <Button variant="secondary" className="shrink-0">
+      <Button variant="secondary" className="text-caption shrink-0">
         상세보기
         <FiChevronDown size={16} />
       </Button>
