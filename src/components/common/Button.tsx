@@ -11,10 +11,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const variantClass: Record<Variant, string> = {
   // 구매하기: 파란 배경
   primary: 'bg-primary text-white hover:brightness-95',
-  // 상세보기: 연회색 배경
-  secondary: 'bg-lightgray text-ink hover:brightness-95',
-  // 상세검색: 흰 배경 + 보더
-  outline: 'border border-gray bg-white text-ink hover:bg-lightgray',
+  // 상세보기: 연회색 배경 + Text/Secondary 글자
+  secondary: 'bg-lightgray text-ink-muted hover:brightness-95',
+  // 상세검색: 흰 배경 + Text/Subtitle 보더·글자
+  outline:
+    'border border-ink-subtle bg-white text-ink-subtle hover:bg-lightgray',
 }
 
 /** 재사용 버튼. variant로 구매하기/상세보기/상세검색 스타일을 구분한다. */
