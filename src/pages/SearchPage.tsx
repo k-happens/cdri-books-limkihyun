@@ -1,15 +1,28 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import SearchBar from '../components/search/SearchBar'
 import BookList from '../components/book/BookList'
 import EmptyState from '../components/common/EmptyState'
 import { useBookSearch } from '../hooks/useBookSearch'
+import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
 
 function SearchPage() {
   const [query, setQuery] = useState('')
-  const { data } = useBookSearch({ query })
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
+    useBookSearch({ query })
 
   const books = data?.pages.flatMap((page) => page.documents) ?? []
   const totalCount = data?.pages[0]?.meta.total_count ?? 0
+
+  const loadMore = useCallback(() => {
+    if (hasNextPage && !isFetchingNextPage) {
+      fetchNextPage()
+    }
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage])
+
+  const loadMoreRef = useIntersectionObserver(loadMore, {
+    enabled: hasNextPage,
+    rootMargin: '200px',
+  })
 
   return (
     <div className="mx-auto max-w-[680px] pt-14 pb-24">
@@ -26,7 +39,15 @@ function SearchPage() {
 
       <div className="mt-4">
         {books.length > 0 ? (
-          <BookList books={books} />
+          <>
+            <BookList books={books} />
+            <div ref={loadMoreRef} aria-hidden />
+            {isFetchingNextPage && (
+              <p className="text-caption text-ink-subtle py-4 text-center">
+                불러오는 중...
+              </p>
+            )}
+          </>
         ) : (
           <EmptyState message="검색된 결과가 없습니다." />
         )}
