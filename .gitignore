@@ -19,6 +19,7 @@ dist-ssr
 
 # Tooling / scratch (not part of the project)
 .omc/
+COMMIT_GUIDE.md
 
 # Editor directories and files
 .vscode/*
